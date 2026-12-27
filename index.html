@@ -2,11 +2,166 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Welcome</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanjar: games and tools for the browser</title>
+  <meta name="description" content="Animal Impostors, Geometry Survival and Pixel Art Studio. Everything runs in the browser, with nothing to install.">
+  <meta property="og:title" content="Sanjar: games and tools for the browser">
+  <meta property="og:description" content="A multiplayer game with armed farm animals, a survival shooter, and a pixel art maker.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sanjar0126.github.io/">
+  <meta property="og:image" content="https://sanjar0126.github.io/images/preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐷</text></svg>">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: #f4f6ee;
+      --card: #ffffff;
+      --ink: #1d2419;
+      --soft: #566050;
+      --line: #d5dbca;
+      --barn: #b3261e;
+      --barn-hover: #8f1c16;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --paper: #151a13;
+        --card: #1e251b;
+        --ink: #eef2e8;
+        --soft: #a9b4a1;
+        --line: #333d2e;
+        --barn: #c5362d;
+        --barn-hover: #d9483f;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .page { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
+    header { padding: 3.5rem 0 2.25rem; }
+    h1, h2 { line-height: 1.1; letter-spacing: -0.02em; text-wrap: balance; margin: 0; }
+    h1 { font-size: clamp(2.2rem, 6vw, 3.5rem); font-weight: 800; }
+    h2 { font-size: 1.6rem; font-weight: 750; }
+    header p { max-width: 38rem; margin: 1rem 0 0; font-size: 1.15rem; color: var(--soft); }
+    a { color: inherit; text-underline-offset: 0.2em; }
+    a:focus-visible, summary:focus-visible { outline: 3px solid var(--barn); outline-offset: 3px; }
+
+    article {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    article img { display: block; width: 100%; height: auto; }
+    .text { padding: 1.5rem; }
+    .text > p { margin: 0.6rem 0 0; }
+    .kind { color: var(--soft); font-size: 0.95rem; }
+    .featured h2 { font-size: clamp(1.9rem, 4.5vw, 2.6rem); }
+    .featured .text { display: grid; gap: 1.25rem 2.5rem; }
+    .featured .text p { margin: 0.6rem 0 0; }
+    .pair { display: grid; gap: 1.5rem; margin-top: 1.5rem; }
+    .pair article { display: flex; flex-direction: column; }
+    .pair .text { display: flex; flex-direction: column; flex: 1; }
+    .pair .actions { margin-top: auto; padding-top: 1.25rem; }
+
+    dl { margin: 0; }
+    dl div { padding: 0.6rem 0; border-top: 1px solid var(--line); }
+    dl div:first-child { border-top: 0; padding-top: 0; }
+    dt { font-weight: 650; }
+    dd { margin: 0; color: var(--soft); }
+    ul { margin: 0.9rem 0 0; padding-left: 1.15rem; color: var(--soft); }
+    li { margin: 0.25rem 0; }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.25rem; margin-top: 1.25rem; }
+    .play {
+      background: var(--barn);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 650;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+    }
+    .play:hover { background: var(--barn-hover); }
+    footer { margin: 2.5rem 0 3rem; color: var(--soft); }
+
+    @media (min-width: 48rem) {
+      .featured .text { grid-template-columns: 1.15fr 1fr; padding: 2rem; }
+      .pair { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
 </head>
 <body>
-  <h1>Welcome to My Site</h1>
-  <button onclick="window.location.href='js-shooting-game/'">JS Shooting Game</button>
-  <button onclick="window.location.href='go-pixel-art/web'">Pixel Art Generator</button>
+  <div class="page">
+    <header>
+      <h1>Games and tools by Sanjar</h1>
+      <p>Two games and an image tool. They all run in your browser, with nothing to install and no account to make.</p>
+    </header>
+
+    <main>
+      <article class="featured">
+        <img src="images/animal-impostors.webp" width="1440" height="720" alt="A sheep, a cow, a chicken and a pig stand on two legs in front of a red barn, wearing sunglasses and pointing guns.">
+        <div class="text">
+          <div>
+            <h2>Animal Impostors</h2>
+            <p class="kind">Multiplayer game, made with Godot</p>
+            <p>You are an armed animal hiding in an ordinary herd. Walk, eat and moo like the others, work out which cow is really a player, then stand up on two legs and draw your gun. Shoot too many innocent animals and you start to glow.</p>
+            <div class="actions">
+              <a class="play" href="https://play.sjdkad.uz/animal-game/">Play Animal Impostors</a>
+            </div>
+          </div>
+          <dl>
+            <div><dt>Two ways to play together</dt><dd>Animal Hunt and Hide and Seek, for 2 to 16 players. Host a room and send your friends the link.</dd></div>
+            <div><dt>Alone</dt><dd>Free roam: change map and animal whenever you like.</dd></div>
+            <div><dt>Three maps, twelve animals</dt><dd>A farm, a forest and a city, generated anew every round.</dd></div>
+            <div><dt>Computer or phone</dt><dd>Keyboard and mouse, or touch controls.</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <div class="pair">
+        <article>
+          <img src="images/geometry-survival.webp" width="860" height="484" loading="lazy" alt="A green circle surrounded by red, pink and magenta shapes on a dark grid, with damage numbers in the air.">
+          <div class="text">
+            <h2>Geometry Survival</h2>
+            <p class="kind">Roguelike shooter, plain JavaScript</p>
+            <p>You are a circle, and every other shape wants you gone. Survive the waves, and pick a new skill each time you level up.</p>
+            <ul>
+              <li>Fireball, chain lightning, meteor strike and other skills to combine</li>
+              <li>Five kinds of enemies, and a boss every third wave</li>
+              <li>Move with WASD or the arrow keys, click to shoot</li>
+            </ul>
+            <div class="actions">
+              <a class="play" href="js-shooting-game/">Play Geometry Survival</a>
+              <a href="https://github.com/Sanjar0126/js-shooting-game">Source code</a>
+            </div>
+          </div>
+        </article>
+
+        <article>
+          <img src="images/pixel-art-studio.webp" width="1280" height="720" loading="lazy" alt="The cow from Animal Impostors, rebuilt out of small Minecraft block pictures.">
+          <div class="text">
+            <h2>Pixel Art Studio</h2>
+            <p class="kind">Image tool, Go and WebAssembly</p>
+            <p>Turn a picture into pixel art, or rebuild it as a mosaic of Minecraft blocks, Dota 2 icons or your own tiles. The cow above was made with it.</p>
+            <ul>
+              <li>Opens PNG, JPEG, WebP and GIF, and saves a PNG</li>
+              <li>Your picture is processed on your own device</li>
+              <li>Also a command line program and a Go library, with an experimental Minecraft world generator</li>
+            </ul>
+            <div class="actions">
+              <a class="play" href="go-pixel-art/web/">Open Pixel Art Studio</a>
+              <a href="https://github.com/Sanjar0126/go-pixel-art">Source code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer>More on <a href="https://github.com/Sanjar0126">GitHub</a>.</footer>
+  </div>
 </body>
 </html>
